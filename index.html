@@ -821,7 +821,7 @@
             <p>Wir treffen uns am Bonifatiusplatz in Hannover-List. Der Treffpunkt ist auf der Karte markiert.</p>
             <div id="map" role="region" aria-label="Karte: Treffpunkt Bonifatiusplatz Hannover-List">
               <div class="map-consent">
-                <p>Die Karte kommt von OpenStreetMap. Erst wenn du sie lädst, wird deine IP-Adresse an OpenStreetMap und unpkg.com übertragen.</p>
+                <p>Die Karte kommt von OpenStreetMap. Erst wenn du sie lädst, wird deine IP-Adresse an OpenStreetMap übertragen.</p>
                 <button type="button" class="btn btn-primary btn-small" id="map-load">Karte anzeigen</button>
                 <p><a href="https://www.openstreetmap.org/?mlat=52.3887349&amp;mlon=9.7452632#map=18/52.3887349/9.7452632" target="_blank" rel="noopener noreferrer">Oder direkt bei OpenStreetMap öffnen</a></p>
               </div>
@@ -1096,6 +1096,7 @@
       function initTreffpunktMap() {
         var el = document.getElementById('map');
         if (!el || typeof L === 'undefined') return;
+        el.style.background = '#e9e4d8';
         var lat = 52.3887349;
         var lng = 9.7452632;
         var map = L.map('map', { scrollWheelZoom: false }).setView([lat, lng], 18);
@@ -1113,12 +1114,10 @@
         if (btn) { btn.disabled = true; btn.textContent = 'Karte lädt …'; }
         var css = document.createElement('link');
         css.rel = 'stylesheet';
-        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-        css.crossOrigin = '';
+        css.href = './vendor/leaflet/leaflet.css';
         document.head.appendChild(css);
         var js = document.createElement('script');
-        js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        js.crossOrigin = '';
+        js.src = './vendor/leaflet/leaflet.js';
         js.onload = function () {
           document.getElementById('map').innerHTML = '';
           initTreffpunktMap();

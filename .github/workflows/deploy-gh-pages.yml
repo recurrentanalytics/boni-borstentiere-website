@@ -25,6 +25,7 @@ jobs:
           cp index.html impressum.html datenschutz.html sitemap.xml robots.txt .nojekyll _site/
           cp -r img _site/
           if [ -d audio ]; then cp -r audio _site/; fi
+          if [ -d vendor ]; then cp -r vendor _site/; fi
 
       - uses: JamesIves/github-pages-deploy-action@v4
         with:
