@@ -13,305 +13,204 @@
   <link rel="icon" href="./img/logo.png" type="image/png">
   <style>
     :root {
-      --waldgruen: #2D4A2B;
-      --dunkelgruen: #1E3A1C;
+      color-scheme: light dark;
+      --waldgruen: #1b4a2e;
+      --dunkelgruen: #123521;
+      --nachtgruen: #0c2616;
       --kastanienbraun: #6B4423;
-      --dunkelbraun: #3D2817;
-      --orange: #D97B3A;
-      --creme: #F7E9C0;
+      --orange: #b8460f;
+      --glut: #f0a060;
+      --auf-orange: #fff8e6;
+      --creme: #ecd9a4;
       --hellgruen: #B4BE7F;
+      --flaeche: #f3e6bf;
+      --flaeche-text: var(--waldgruen);
+      --flaeche-akzent: var(--kastanienbraun);
+      --flaeche-linie: rgba(27, 74, 46, 0.16);
+      --flaeche-karte: rgba(255, 252, 240, 0.65);
+      --schatten: 0 18px 40px -18px rgba(18, 53, 33, 0.45);
       --header-h: 4.25rem;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif-condensed, "Helvetica Neue", Arial, sans-serif;
+      --korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --bande: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23ecd9a4' stroke-width='3'%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='6' fill='%23ecd9a4'/%3E%3Cpath d='M300 0v600'/%3E%3Ccircle cx='90' cy='120' r='70'/%3E%3Ccircle cx='510' cy='480' r='70'/%3E%3C/svg%3E");
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --flaeche: #0f2a1a;
+        --flaeche-text: var(--creme);
+        --flaeche-akzent: #e3a079;
+        --flaeche-linie: rgba(236, 217, 164, 0.16);
+        --flaeche-karte: rgba(236, 217, 164, 0.05);
+        --schatten: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+        --korn: none;
+      }
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--waldgruen);
-      background: var(--creme);
+      font-size: 1rem; line-height: 1.65;
+      color: var(--flaeche-text); background: var(--flaeche) var(--korn);
+      -webkit-font-smoothing: antialiased;
     }
     img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
-    .skip {
-      position: absolute;
-      left: -9999px;
-      top: auto;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
+    :focus-visible { outline: 3px solid var(--glut); outline-offset: 3px; }
+    .skip { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .skip:focus {
-      position: fixed;
-      left: 1rem;
-      top: 1rem;
-      width: auto;
-      height: auto;
-      padding: 0.75rem 1rem;
-      background: var(--creme);
-      color: var(--waldgruen);
-      z-index: 2000;
-      outline: 2px solid var(--orange);
+      position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; padding: 0.75rem 1rem;
+      background: var(--creme); color: var(--waldgruen); z-index: 2000; outline: 2px solid var(--orange);
     }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: transparent;
-      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
-      border-bottom: 1px solid transparent;
-    }
-    .page-legal .site-header {
-      background: var(--waldgruen);
-      border-bottom: 1px solid rgba(247, 233, 192, 0.15);
-    }
-    .site-header.is-scrolled {
-      background: var(--waldgruen);
-      border-color: rgba(247, 233, 192, 0.15);
+
+    /* Kopfzeile wie auf der Startseite */
+    .site-header { position: sticky; top: 0; z-index: 1000; }
+    .site-header::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: rgba(18, 53, 33, 0.94);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.5);
     }
     .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.85rem 1.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      max-width: 1200px; margin: 0 auto; padding: 0.85rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      font-size: 0.85rem;
-      color: var(--creme);
-      text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.65rem; text-decoration: none;
+      font-family: var(--display); font-stretch: condensed; font-weight: 800;
+      letter-spacing: 0.08em; font-size: 1.05rem; color: var(--creme); text-transform: uppercase;
     }
-    .brand img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      flex-shrink: 0;
-      display: block;
-    }
-    .site-header:not(.is-scrolled) .brand { color: var(--creme); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
-    .page-legal .site-header:not(.is-scrolled) .brand { text-shadow: none; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; flex-shrink: 0; }
     .nav-toggle {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 2.75rem;
-      height: 2.75rem;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      border-radius: 6px;
-      color: var(--creme);
+      display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: transparent;
+      cursor: pointer; border-radius: 8px; color: var(--creme);
     }
-    .nav-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
     .nav-toggle-bar {
-      display: block;
-      height: 2px;
-      width: 1.35rem;
-      margin: 0 auto;
-      background: currentColor;
-      border-radius: 1px;
-      transition: transform 0.3s var(--ease), opacity 0.25s;
+      display: block; height: 2px; width: 1.4rem; margin: 0 auto; background: currentColor;
+      border-radius: 1px; transition: transform 0.3s var(--ease), opacity 0.25s;
     }
     .site-header.is-open .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .site-header.is-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
     .site-header.is-open .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
     .main-nav {
-      position: fixed;
-      inset: var(--header-h) 0 0 0;
-      background: var(--dunkelgruen);
-      padding: 1.5rem 1.25rem 2rem;
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
+      position: fixed; inset: var(--header-h) 0 0 0; background: var(--nachtgruen);
+      padding: 1.5rem 1.25rem 2rem; transform: translateY(-100%); opacity: 0; pointer-events: none;
       transition: transform 0.35s var(--ease), opacity 0.3s;
     }
-    .site-header.is-open .main-nav {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .main-nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
+    .site-header.is-open .main-nav { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
     .main-nav a {
-      display: block;
-      padding: 0.85rem 0.5rem;
-      color: var(--creme);
-      text-decoration: none;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-size: 0.9rem;
-      border-radius: 6px;
-      transition: background 0.2s, color 0.2s;
+      display: block; padding: 0.8rem 0.5rem; color: var(--creme); text-decoration: none;
+      font-family: var(--display); font-stretch: condensed; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.3rem; border-radius: 6px;
     }
-    .main-nav a:hover, .main-nav a:focus-visible {
-      background: rgba(247, 233, 192, 0.08);
-      color: var(--hellgruen);
-    }
-    @media (min-width: 768px) {
-      .nav-toggle { display: none; }
-      .main-nav {
-        position: static;
-        inset: auto;
-        background: transparent;
-        padding: 0;
-        transform: none;
-        opacity: 1;
-        pointer-events: auto;
-      }
-      .main-nav ul {
-        flex-direction: row;
-        gap: 0.35rem;
-      }
-      .main-nav a { padding: 0.5rem 0.65rem; font-size: 0.78rem; }
-    }
+    .main-nav a:hover { color: var(--glut); }
     @media (min-width: 1024px) {
-      .main-nav a { font-size: 0.82rem; padding: 0.5rem 0.85rem; }
+      .nav-toggle { display: none; }
+      .main-nav { position: static; inset: auto; background: transparent; padding: 0; transform: none; opacity: 1; pointer-events: auto; }
+      .main-nav ul { flex-direction: row; gap: 0.1rem; }
+      .main-nav a { position: relative; padding: 0.5rem 0.6rem; font-size: 0.95rem; white-space: nowrap; }
+      .main-nav a::after {
+        content: ""; position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.25rem; height: 2px;
+        background: var(--glut); transform: scaleX(0); transform-origin: left; transition: transform 0.25s var(--ease);
+      }
+      .main-nav a:hover::after { transform: scaleX(1); }
     }
+
+    /* Kopfband */
+    .legal-kopf {
+      position: relative; overflow: hidden; padding: 3.5rem 1.25rem 3rem; color: var(--creme);
+      background:
+        radial-gradient(circle at 85% 30%, rgba(240, 160, 96, 0.18), transparent 40%),
+        linear-gradient(160deg, #215a38 0%, var(--waldgruen) 50%, var(--nachtgruen) 100%);
+    }
+    .legal-kopf::before {
+      content: ""; position: absolute; inset: -40% -10% -40% 55%;
+      background: var(--bande) center / contain no-repeat; opacity: 0.09; pointer-events: none;
+    }
+    .legal-kopf-inner { position: relative; max-width: 48rem; margin: 0 auto; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--glut);
+    }
+    .kicker::before { content: ""; width: 1.75rem; height: 3px; border-radius: 2px; background: var(--glut); }
+    .legal-kopf p.zurueck { margin: 1rem 0 0; }
+    .legal-kopf p.zurueck a { font-weight: 700; text-decoration: none; border-bottom: 2px solid rgba(236, 217, 164, 0.4); }
+    .legal-kopf p.zurueck a:hover { border-color: var(--glut); }
+    .trenner { line-height: 0; background: var(--nachtgruen); color: var(--flaeche); margin-bottom: -1px; }
+    .trenner svg { display: block; width: 100%; height: clamp(16px, 2.6vw, 34px); }
+    .trenner path { fill: currentColor; }
+
+    /* Rechtstext */
     .legal {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 80px 24px;
-      background: var(--creme);
+      max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.25rem 4.5rem;
+      overflow-wrap: break-word;
     }
-    .legal h1 {
-      margin: 0 0 1rem;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--waldgruen);
-      line-height: 1.15;
+    .legal-kopf h1 {
+      margin: 0; font-family: var(--display); font-stretch: condensed; font-weight: 900;
+      font-size: clamp(2.1rem, 9vw, 4.5rem); line-height: 0.95; text-transform: uppercase;
+      -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word;
     }
     .legal h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--waldgruen);
-      margin-top: 2.5rem;
-      margin-bottom: 1rem;
-      line-height: 1.25;
+      margin: 2.75rem 0 0.9rem; padding-bottom: 0.4rem;
+      font-family: var(--display); font-stretch: condensed; font-weight: 900;
+      font-size: clamp(1.5rem, 4vw, 1.9rem); line-height: 1.1; text-transform: uppercase;
+      border-bottom: 3px solid var(--orange);
     }
+    .legal > h2:first-child, .legal > h1 + h2 { margin-top: 0; }
     .legal h3 {
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--waldgruen);
-      margin-top: 1.75rem;
-      margin-bottom: 0.65rem;
+      margin: 1.75rem 0 0.5rem; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--flaeche-akzent);
     }
-    .legal p {
-      line-height: 1.7;
-      color: var(--dunkelgruen);
-      margin: 0 0 1rem;
-    }
-    .legal a {
-      color: var(--orange);
-      text-decoration: underline;
-    }
-    .legal a:hover { opacity: 0.9; }
-    .site-footer {
-      background: var(--dunkelgruen);
-      color: var(--creme);
-      padding: 2rem 1.5rem 1.5rem;
-    }
+    .legal p, .legal li { margin: 0 0 0.85rem; }
+    .legal ul { padding-left: 1.2rem; }
+    .legal a { color: var(--flaeche-akzent); font-weight: 600; text-underline-offset: 2px; }
+    .legal em { opacity: 0.8; }
+
+    /* Fußzeile */
+    .site-footer { background: var(--nachtgruen); color: var(--creme); padding: 2.25rem 1.5rem 1.5rem; }
     .footer-top {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      align-items: flex-start;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid rgba(247, 233, 192, 0.15);
+      max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem;
+      align-items: flex-start; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(236, 217, 164, 0.15);
     }
-    @media (min-width: 768px) {
-      .footer-top {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-    }
+    @media (min-width: 768px) { .footer-top { flex-direction: row; justify-content: space-between; align-items: center; } }
     .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      color: var(--creme);
+      display: flex; align-items: center; gap: 0.75rem; text-decoration: none;
+      font-family: var(--display); font-stretch: condensed; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase; font-size: 1rem;
     }
-    .footer-brand img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      flex-shrink: 0;
-      display: block;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 1.5rem;
-    }
-    .footer-links a {
-      color: var(--hellgruen);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .footer-links a:hover { text-decoration: underline; }
-    .footer-copy {
-      text-align: center;
-      margin: 1.25rem 0 0;
-      font-size: 0.85rem;
-      opacity: 0.85;
-    }
+    .footer-brand img { width: 46px; height: 46px; object-fit: contain; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+    .footer-links a { color: var(--hellgruen); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .footer-links a:hover, .footer-links a[aria-current="page"] { text-decoration: underline; }
+    .footer-copy { text-align: center; margin: 1.25rem 0 0; font-size: 0.85rem; opacity: 0.85; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body class="page-legal">
   <a class="skip" href="#main">Zum Inhalt springen</a>
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html#hero" aria-label="Boni Borstentiere – Kinder-Inlinehockey in der List">
+      <a class="brand" href="index.html#hero" aria-label="Borstentiere – zur Startseite">
         <img src="./img/logo.png" alt="" width="512" height="512" decoding="async" fetchpriority="high">
         <span>Borstentiere</span>
       </a>
-      <button
-        type="button"
-        class="nav-toggle"
-        id="nav-toggle"
-        aria-expanded="false"
-        aria-controls="main-nav"
-        aria-label="Menü öffnen"
-      >
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="nav-toggle-bar" aria-hidden="true"></span>
       </button>
       <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
         <ul>
-          <li><a href="index.html#ueber-uns">Über uns</a></li>
+          <li><a href="index.html#ueber-uns">Die Rotte</a></li>
           <li><a href="index.html#formate">Wann &amp; wie</a></li>
+          <li><a href="index.html#balding-sektion">Balding Borstis</a></li>
           <li><a href="index.html#galerie">Revier</a></li>
           <li><a href="index.html#bonny-comic">Bonny</a></li>
+          <li><a href="index.html#tauwetter">Spiel</a></li>
+          <li><a href="index.html#mitmachen">Mitmachen</a></li>
           <li><a href="index.html#kontakt">Kontakt</a></li>
         </ul>
       </nav>
@@ -319,8 +218,15 @@
   </header>
 
   <main id="main">
+    <div class="legal-kopf">
+      <div class="legal-kopf-inner">
+        <p class="kicker">Rechtliches</p>
+        <h1 id="ds-h1">Datenschutzerklärung</h1>
+        <p class="zurueck"><a href="index.html">← Zurück zur Startseite</a></p>
+      </div>
+    </div>
+    <div class="trenner" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" focusable="false"><path d="M0,40 L0,30 L7,11 L18,25 L27,4 L38,28 L45,4 L53,25 L64,4 L72,26 L86,10 L93,27 L103,13 L119,26 L125,7 L135,31 L143,11 L151,27 L159,4 L172,26 L182,7 L194,29 L202,13 L213,30 L222,9 L230,31 L240,15 L253,25 L264,5 L272,28 L280,12 L286,29 L297,11 L311,29 L321,13 L332,32 L343,4 L352,30 L366,13 L373,26 L384,3 L392,28 L398,4 L408,30 L415,8 L423,31 L431,10 L438,31 L453,6 L462,27 L474,14 L481,25 L487,6 L497,28 L506,3 L518,27 L527,14 L536,30 L547,11 L556,24 L571,13 L581,30 L590,4 L600,29 L605,6 L615,25 L621,3 L633,25 L640,3 L648,31 L656,6 L669,27 L676,13 L688,32 L697,4 L707,25 L715,13 L725,25 L734,9 L740,25 L747,9 L760,32 L774,6 L785,27 L794,9 L801,30 L808,13 L818,32 L833,13 L843,30 L851,7 L859,24 L866,6 L874,30 L886,14 L899,32 L911,6 L925,26 L931,10 L941,31 L953,11 L965,30 L973,14 L980,30 L992,5 L1003,30 L1014,15 L1021,27 L1033,12 L1040,25 L1046,14 L1056,30 L1065,15 L1071,29 L1081,5 L1089,24 L1103,9 L1115,31 L1127,13 L1134,26 L1142,6 L1151,29 L1159,5 L1168,31 L1177,10 L1187,31 L1199,9 L1200,28 L1200,40 Z"/></svg></div>
     <section class="legal" aria-labelledby="ds-h1">
-      <h1 id="ds-h1">Datenschutzerklärung</h1>
 
       <h2>1. Datenschutz auf einen Blick</h2>
       <h3>Allgemeine Hinweise</h3>
@@ -491,12 +397,12 @@
   <footer class="site-footer">
     <div class="footer-top">
       <a class="footer-brand" href="index.html#hero">
-        <img src="./img/logo.png" alt="" width="512" height="512" decoding="async">
+        <img src="./img/logo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
         <span>Boni Borstentiere · Hannover List</span>
       </a>
       <div class="footer-links">
         <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
+        <a href="datenschutz.html" aria-current="page">Datenschutz</a>
       </div>
     </div>
     <p class="footer-copy">© 2026 Boni Borstentiere · Mit Herz in Hannover gemacht</p>
@@ -507,54 +413,25 @@
       var header = document.getElementById('site-header');
       var toggle = document.getElementById('nav-toggle');
       var nav = document.getElementById('main-nav');
-      var mq = window.matchMedia('(min-width: 768px)');
-
-      function setScrolled() {
-        header.classList.toggle('is-scrolled', window.scrollY > 50);
-      }
-
+      var mq = window.matchMedia('(min-width: 1024px)');
+      if (!header || !nav) return;
       function closeMenu() {
         header.classList.remove('is-open');
-        if (toggle) {
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.setAttribute('aria-label', 'Menü öffnen');
-        }
+        if (toggle) { toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Menü öffnen'); }
         document.body.style.overflow = '';
       }
-
       function openMenu() {
         header.classList.add('is-open');
-        if (toggle) {
-          toggle.setAttribute('aria-expanded', 'true');
-          toggle.setAttribute('aria-label', 'Menü schließen');
-        }
+        if (toggle) { toggle.setAttribute('aria-expanded', 'true'); toggle.setAttribute('aria-label', 'Menü schließen'); }
         document.body.style.overflow = 'hidden';
       }
-
-      function onToggleClick() {
-        if (header.classList.contains('is-open')) closeMenu();
-        else openMenu();
-      }
-
-      function onMqChange() {
-        if (mq.matches) closeMenu();
-      }
-
-      setScrolled();
-      window.addEventListener('scroll', setScrolled, { passive: true });
-
-      if (toggle) toggle.addEventListener('click', onToggleClick);
-
-      mq.addEventListener ? mq.addEventListener('change', onMqChange) : mq.addListener(onMqChange);
-
-      nav.addEventListener('click', function (e) {
-        var t = e.target;
-        if (t.tagName === 'A' && !mq.matches) closeMenu();
+      if (toggle) toggle.addEventListener('click', function () {
+        if (header.classList.contains('is-open')) closeMenu(); else openMenu();
       });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && header.classList.contains('is-open')) closeMenu();
-      });
+      var onMq = function () { if (mq.matches) closeMenu(); };
+      mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
+      nav.addEventListener('click', function (e) { if (e.target.tagName === 'A' && !mq.matches) closeMenu(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) closeMenu(); });
     })();
   </script>
 </body>
