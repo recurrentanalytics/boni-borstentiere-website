@@ -298,6 +298,22 @@
       .hymne { margin: 0; justify-content: flex-start; }
     }
 
+    /* Winterpause */
+    .winter {
+      display: flex; gap: 0.9rem; align-items: flex-start; text-align: left;
+      max-width: 34rem; margin: 0 auto 1.5rem; padding: 0.9rem 1.1rem; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(214, 236, 245, 0.22), rgba(214, 236, 245, 0.08));
+      border: 1px solid rgba(214, 236, 245, 0.45);
+      color: #f3fbff;
+    }
+    .winter-icon { font-size: 1.8rem; line-height: 1; animation: drehen 14s linear infinite; }
+    .winter strong { display: block; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .winter p { margin: 0.15rem 0 0; font-size: 0.95rem; line-height: 1.45; }
+    .winter a { font-weight: 800; color: inherit; }
+    .winter--training { max-width: none; margin: 0 0 1.75rem; }
+    @media (min-width: 960px) { .hero .winter { margin-left: 0; } }
+    .zeit-hinweis { display: block; margin-top: 0.35rem; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.85rem; font-weight: 700; color: #d6ecf5; }
+
     /* ---------- Die Rotte ---------- */
     .teams { display: grid; gap: 1.25rem; margin-bottom: 3.5rem; }
     @media (min-width: 800px) { .teams { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
@@ -445,8 +461,9 @@
     /* ---------- Revier ---------- */
     .galerie { display: grid; gap: 1rem; }
     @media (min-width: 760px) {
-      .galerie { grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; height: clamp(420px, 52vw, 620px); }
+      .galerie { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; height: clamp(440px, 54vw, 640px); }
       .galerie-item--gross { grid-row: span 2; }
+      .galerie-item--breit { grid-column: span 2; }
     }
     .galerie-item {
       position: relative; margin: 0; overflow: hidden; border-radius: 22px; min-height: 240px;
@@ -617,7 +634,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-logo, .hero-logo-wrap::before { animation: none; }
+      .hero-logo, .hero-logo-wrap::before, .winter-icon { animation: none; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
       .btn, .karte, .trikot, .galerie-item img, .mail-btn { transition: none; }
     }
@@ -669,6 +686,14 @@
             Zwei Sektionen, ein Revier: <strong>Kinder von 6–12</strong> und <strong>Erwachsene ab 18</strong>,
             ausdrücklich auch absolute Anfänger. Gleiche Farben, gleicher Spirit, kein Leistungsdruck.
           </p>
+          <!-- Winterpause: im Frühjahr entfernen (auch in „Wann & wie?“ und „Mitmachen“) -->
+          <div class="winter" role="note">
+            <span class="winter-icon" aria-hidden="true">❄</span>
+            <div>
+              <strong>Winterpause</strong>
+              <p>Im Winter sind wir aktuell eingefroren. Wenn's taut, rollen wir wieder. Bis dahin: <a href="#tauwetter">Tauwetter spielen</a>.</p>
+            </div>
+          </div>
           <ul class="fakten" aria-label="Kurz und knapp">
             <li>📍 Bonifatiusplatz</li>
             <li>🗓 Kinder: Sa 14:00–17:30</li>
@@ -756,14 +781,21 @@
       <div class="container">
         <p class="kicker reveal">Training</p>
         <h2 class="section-title reveal" id="formate-title">Wann &amp; wie?</h2>
-        <p class="stand reveal">Zeiten und Infos: Stand April 2026</p>
+        <p class="stand reveal">Zeiten und Infos: Stand November 2026</p>
+        <div class="winter winter--training reveal" role="note">
+          <span class="winter-icon" aria-hidden="true">❄</span>
+          <div>
+            <strong>Winterpause</strong>
+            <p>Im Winter sind wir aktuell eingefroren – das Training ruht. Die Zeiten unten gelten wieder, sobald es taut. Wer vorher Kontakt aufnimmt, erfährt zuerst, wann es weitergeht.</p>
+          </div>
+        </div>
         <div class="zeiten">
           <article class="zeit-karte reveal">
             <div class="zeit-kopf">
               <h3>Boni Borstentiere <span>Kinder 6–12</span></h3>
               <img src="./img/logo.png" alt="" width="512" height="512" loading="lazy" decoding="async">
             </div>
-            <p class="uhrzeit"><small>Samstag</small>14:00–17:30</p>
+            <p class="uhrzeit"><small>Samstag</small>14:00–17:30<span class="zeit-hinweis">❄ außer in der Winterpause</span></p>
             <p>Offenes Spielen mit Ball und Schläger, dazu einfache Grundlagen in kleinen Spielformen.</p>
             <p>Einfach kommen und mitmachen – keine Anmeldung nötig.</p>
           </article>
@@ -872,13 +904,17 @@
             <img src="./img/photos/boni-platz.jpg" alt="Der Bonifatiusplatz in Hannover List – unser Revier" loading="lazy" decoding="async" width="1400" height="867">
             <figcaption>Der Boni – unser Platz</figcaption>
           </figure>
-          <figure class="galerie-item reveal reveal-d1">
+          <figure class="galerie-item galerie-item--breit reveal reveal-d1">
             <img src="./img/photos/boni-spielplatz.jpg" alt="Spielplatz am Bonifatiusplatz mit Holz-Nilpferd" loading="lazy" decoding="async" width="1280" height="915">
             <figcaption>Spielen am Boni</figcaption>
           </figure>
           <figure class="galerie-item reveal reveal-d2">
             <img src="./img/photos/boni-schale.jpg" alt="Spielgerät auf dem Bonifatiusplatz in Hannover List" loading="lazy" decoding="async" width="1280" height="937">
             <figcaption>Lister Urgestein</figcaption>
+          </figure>
+          <figure class="galerie-item reveal reveal-d3">
+            <img src="./img/photos/eilenriede-weg.jpg" alt="Herbstlicher Waldweg am Rand der Eilenriede" loading="lazy" decoding="async" width="1280" height="853">
+            <figcaption>Eilenriede im Herbst</figcaption>
           </figure>
         </div>
         <div class="credits">
@@ -887,6 +923,7 @@
             <li>„Der Boni – unser Platz“: Foto von Axel Hindemith, Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, Quelle: <a href="https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Spielgeräte.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (verkleinert)</li>
             <li>„Spielen am Boni“: Foto von Axel Hindemith, Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, Quelle: <a href="https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Spielplatz.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
             <li>„Lister Urgestein“: Foto von Axel Hindemith, Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, Quelle: <a href="https://commons.wikimedia.org/wiki/File:Bonifatiusplatz_Hannover_Spielgerät_Schale.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>
+            <li>„Eilenriede im Herbst“: Foto von Bärbel Miemietz, Lizenz <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, Quelle: <a href="https://commons.wikimedia.org/wiki/File:2022-10-28_Waldweg_in_der_Eilenriede.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> (verkleinert)</li>
           </ul>
         </div>
       </div>
@@ -970,7 +1007,7 @@
           </li>
           <li class="schritt reveal reveal-d1">
             <h3>Zum Boni kommen</h3>
-            <p>Kinder samstags 14:00–17:30 auf dem Bolzplatz am Bonifatiusplatz. Für die Balding Borstis stimmen wir die Zeiten gerade ab – schreib uns.</p>
+            <p>Kinder samstags 14:00–17:30 auf dem Bolzplatz am Bonifatiusplatz (außer in der Winterpause). Für die Balding Borstis stimmen wir die Zeiten gerade ab – schreib uns.</p>
           </li>
           <li class="schritt reveal reveal-d2">
             <h3>Mitrollen</h3>
